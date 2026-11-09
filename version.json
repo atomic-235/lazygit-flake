@@ -1,7 +1,7 @@
 {
-  "version": "0.66.2",
-  "srcHash": "sha256-ZjbaMLHUInTe9heLfQxnU4+rBqZry1ciENJXqpvq9rU=",
+  "version": "0.66.3",
+  "srcHash": "sha256-L1L6ElQIGU1NgUdtDre60zGtZDScWFl8ioj/yuk/SmE=",
   "assets": {
-    "x86_64-linux": "sha256-/y9RMHcN7TLf3Gha6urZassiV8RRhzeTGKvwyEIJ/gM="
+    "x86_64-linux": "sha256-2zaPRdE13MxyJWIHiUFf8JYQEQWptDZEKUMq0ouHbIk="
   }
 }
