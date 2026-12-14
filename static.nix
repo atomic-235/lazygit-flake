@@ -8,7 +8,10 @@
 let
   data = builtins.fromJSON (builtins.readFile ./version.json);
 in
-pkgs.pkgsStatic.lazygit.overrideAttrs (old: {
+(pkgs.pkgsStatic.lazygit.override {
+  # lazygit 0.68 requires a newer Go than pkgsStatic's default.
+  buildGoModule = pkgs.pkgsStatic.buildGo127Module;
+}).overrideAttrs (old: {
   version = data.version;
 
   src = pkgs.fetchFromGitHub {
@@ -24,6 +27,4 @@ pkgs.pkgsStatic.lazygit.overrideAttrs (old: {
     "-X main.version=${data.version}"
     "-X main.buildSource=nix"
   ];
-
-  patches = [ ./remove-donate-links.patch ];
 })

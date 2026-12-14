@@ -1,5 +1,5 @@
 {
-  description = "lazygit without donate/ask-question links, built static and published as a release binary";
+  description = "lazygit built static from source and published as a release binary";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

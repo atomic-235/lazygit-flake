@@ -1,7 +1,9 @@
 # lazygit-flake
 
-lazygit with `remove-donate-links.patch`, built static and published as a single
-release binary.
+lazygit built static from source and published as a single release binary.
+
+Upstream removed the donate/ask-question links in 0.67, so the old
+`remove-donate-links.patch` is gone.
 
 Go static builds still embed the tzdata/mailcap/iana-etc paths, which `fetchurl`
 rejects — and it does not accept `unsafeDiscardReferences`. `package.nix`
@@ -14,7 +16,7 @@ therefore fetches the asset with a flat fixed-output `stdenv.mkDerivation` and
 |---|---|
 | `packages.<system>.default` | the published static binary |
 | `packages.<system>.lazygit` | alias of `default` |
-| `packages.<system>.static` | the patched `pkgsStatic.lazygit` build |
+| `packages.<system>.static` | the `pkgsStatic.lazygit` build |
 
 `overlays.default` provides `pkgs.lazygit`.
 

@@ -101,7 +101,7 @@ jobs:
           git tag -f latest
           git push --force origin "v${VERSION}" latest
 
-      - name: Open issue when the patch no longer applies
+      - name: Open issue when the build fails
         if: failure()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -109,4 +109,4 @@ jobs:
         run: |
           gh issue create \
             --title "lazygit ${VERSION}: build failed" \
-            --body "The release build for lazygit ${VERSION} failed, most likely because remove-donate-links.patch no longer applies. Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            --body "The release build for lazygit ${VERSION} failed. Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
